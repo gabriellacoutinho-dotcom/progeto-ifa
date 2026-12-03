@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Acessível - Tecnologia e Inclusão Visual</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal (Alt + 1)</a>
+    <a href="#accessibility-controls" class="skip-link">Pular para as ferramentas de acessibilidade</a>
+    <a href="#audio-player" class="skip-link">Pular para o leitor de áudio</a>
+
+    <div id="aria-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <header>
+        <h1>Portal Acessibilidade Total</h1>
+        <p>Um ambiente digital desenvolvido para navegação simplificada, leitores de tela e alta legibilidade.</p>
+    </header>
+
+    <section id="accessibility-controls" class="accessibility-toolbar"
+             aria-label="Painel de ferramentas de acessibilidade">
+        <div class="toolbar-group">
+            <span class="toolbar-title" id="theme-label">Contraste e tema:</span>
+            <button type="button" onclick="setTheme('dark')" aria-labelledby="theme-label">Escuro</button>
+            <button type="button" onclick="setTheme('yellow-black')" aria-labelledby="theme-label">Alto contraste</button>
+            <button type="button" onclick="setTheme('light')" aria-labelledby="theme-label">Claro</button>
+        </div>
+
+        <div class="toolbar-group">
+            <span class="toolbar-title" id="font-label">Tamanho do texto:</span>
+            <button type="button" onclick="setFontSize('normal')" aria-labelledby="font-label">Normal</button>
+            <button type="button" onclick="setFontSize('large')" aria-labelledby="font-label">Grande</button>
+            <button type="button" onclick="setFontSize('xlarge')" aria-labelledby="font-label">Muito grande</button>
+        </div>
+    </section>
+
+    <section id="audio-player" class="audio-player-widget" aria-label="Leitor de áudio do conteúdo">
+        <h2>Leitor de áudio da página</h2>
+        <p id="player-desc">Ouça o texto principal desta página usando a voz sintetizada do navegador.</p>
+
+        <div class="audio-controls" role="group" aria-label="Controles de reprodução de voz">
+            <button type="button" onclick="speakContent()" aria-label="Iniciar ou retomar a leitura">▶ Reproduzir página</button>
+            <button type="button" onclick="pauseSpeech()" aria-label="Pausar a leitura">⏸ Pausar</button>
+            <button type="button" onclick="stopSpeech()" aria-label="Parar a leitura">⏹ Parar</button>
+            <button type="button" onclick="speakSelection()" aria-label="Ler somente o texto selecionado">🔊 Ler texto selecionado</button>
+        </div>
+
+        <p class="status-line">
+            Status da voz:
+            <span id="speech-status" class="status-badge" role="status">Pronto para iniciar</span>
+        </p>
+    </section>
+
+    <main id="main-content" tabindex="-1">
+        <article aria-labelledby="article-title">
+            <h2 id="article-title">Navegação acessível e tecnologias assistivas</h2>
+
+            <p>
+                A acessibilidade na web permite que todas as pessoas, incluindo aquelas com deficiência
+                visual, cegueira ou baixa visão, possam navegar, compreender e interagir com conteúdos digitais.
+            </p>
+
+            <p>
+                Este portal apresenta recursos que ajudam a tornar a navegação mais simples, como ajustes
+                de contraste, ampliação do texto, navegação por teclado e leitura de conteúdo em voz alta.
+            </p>
+
+            <h3>Recursos disponíveis nesta página</h3>
+            <ul>
+                <li><strong>Estrutura semântica:</strong> uso de elementos HTML como header, main, section, article e footer.</li>
+                <li><strong>Navegação pelo teclado:</strong> links e botões podem ser acessados pelo teclado e têm foco visível.</li>
+                <li><strong>Leitor de voz:</strong> recurso baseado na Web Speech API do navegador.</li>
+                <li><strong>Contraste ajustável:</strong> opções de tema escuro, claro e alto contraste.</li>
+                <li><strong>Tamanho do texto:</strong> opções para ampliar ou restaurar o tamanho da fonte.</li>
+            </ul>
+        </article>
+
+        <aside aria-labelledby="shortcuts-title">
+            <h2 id="shortcuts-title">Atalhos de teclado</h2>
+            <p>Use os atalhos abaixo para acessar rapidamente alguns recursos:</p>
+
+            <ul class="shortcuts-list">
+                <li><span>Pular para o conteúdo</span><kbd>Alt + 1</kbd></li>
+                <li><span>Iniciar leitura</span><kbd>Alt + R</kbd></li>
+                <li><span>Pausar leitura</span><kbd>Alt + P</kbd></li>
+                <li><span>Parar leitura</span><kbd>Alt + S</kbd></li>
+                <li><span>Alternar alto contraste</span><kbd>Alt + C</kbd></li>
+            </ul>
+        </aside>
+    </main>
+
+    <footer>
+        <p>Progeto integrador-2D-produzido por Gabriella Coutinho-Fisica optica</p>
+</footer>
+
+ 
+</body>
+</html>
